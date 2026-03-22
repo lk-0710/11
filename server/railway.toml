@@ -1,0 +1,6 @@
+# Railway：Deploy from GitHub 后在 Service → Settings 设 Root Directory 为 server
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "npm start"

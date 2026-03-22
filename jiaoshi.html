@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relilearn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background: #F5F7FA;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid #E5E7EB;
+            border-radius: 0;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 24px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
+            z-index: 20;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #4A6CF7;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: #4A6CF7;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 18px;
+            height: 18px;
+            color: #fff;
+        }
+        .tabs {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            pointer-events: none;
+        }
+        .tabs .tab {
+            pointer-events: auto;
+        }
+        .tab {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .tab:hover {
+            background: #F0F4FF;
+            color: #4A6CF7;
+        }
+        .tab.active {
+            background: #E8EDFF;
+            color: #4A6CF7;
+            font-weight: 500;
+        }
+        .user-wrap {
+            position: relative;
+            flex-shrink: 0;
+            z-index: 30;
+        }
+        .user-btn {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            background: none;
+            border: none;
+            padding: 6px 8px;
+            margin: 0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .user-btn:hover {
+            background: #F0F4FF;
+        }
+        .user-btn:focus {
+            outline: 2px solid #4A6CF7;
+            outline-offset: 2px;
+        }
+        .account-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            min-width: 180px;
+            background: #fff;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            padding: 8px 0;
+            z-index: 100;
+        }
+        .account-menu.open {
+            display: block;
+        }
+        .account-menu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 16px;
+            background: none;
+            border: none;
+            border-radius: 0;
+            color: #333;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .account-menu button:hover {
+            background: #F5F7FA;
+        }
+        .account-menu .danger:hover {
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+        .user-name {
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #333;
+        }
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background: #E5E7EB;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+        }
+        .main {
+            display: flex;
+        }
+        .sidebar {
+            width: 180px;
+            background: #FFFFFF;
+            padding: 20px;
+            border-right: 1px solid #E5E7EB;
+        }
+        .sidebar-item {
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            margin-bottom: 6px;
+            transition: all 0.2s ease;
+        }
+        .sidebar-item:hover {
+            background: #F0F4FF;
+            color: #4A6CF7;
+        }
+        .sidebar-item.active {
+            background: #E8EDFF;
+            color: #4A6CF7;
+            font-weight: 500;
+        }
+        .content {
+            flex: 1;
+            padding: 24px;
+            background: #F5F7FA;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        }
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .tag {
+            padding: 4px 12px;
+            background: #F0F0F0;
+            border-radius: 16px;
+            font-size: 14px;
+            color: #666;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #4A6CF7;
+        }
+        button {
+            background: #4A6CF7;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .student {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="relilearn_c_teaching_system.html" class="logo" style="text-decoration:none;color:inherit;cursor:pointer" title="返回学生端首页">
+                <div class="logo-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm0-2h16V8H4zm3.5-1l-1.4-1.4L8.675 13l-2.6-2.6L7.5 9l4 4zm4.5 0v-2h6v2z"/></svg>
+                </div>
+                Relilearn
+            </a>
+            <div class="tabs">
+                <div class="tab active" data-tab="class" onclick="showPage('pg-class')">班级</div>
+                <div class="tab" data-tab="task" onclick="showPage('pg-task')">任务</div>
+            </div>
+            <div class="user-wrap" id="teacher-user-wrap">
+                <button type="button" class="user-btn" id="teacher-user-btn" onclick="toggleTeacherAccountMenu(event)" aria-expanded="false" aria-haspopup="true" title="账户菜单">
+                    <span class="user-name" id="teacher-header-name">加载中…</span>
+                    <div class="avatar" id="teacher-avatar" role="img" aria-label="头像"></div>
+                </button>
+                <div class="account-menu" id="teacher-account-menu" role="menu">
+                    <button type="button" role="menuitem" onclick="goStudentHome()">返回学生端首页</button>
+                    <button type="button" role="menuitem" class="danger" onclick="teacherLogout()">退出登录</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="sidebar">
+                <div class="sidebar-item active" data-side="pg-class" onclick="showPage('pg-class')">班级信息</div>
+                <div class="sidebar-item" data-side="pg-notice" onclick="showPage('pg-notice')">班级公告</div>
+                <div class="sidebar-item" data-side="pg-homework" onclick="showPage('pg-homework')">班级作业</div>
+                <div class="sidebar-item" data-side="pg-task" onclick="showPage('pg-task')">发布任务</div>
+            </div>
+
+            <div class="content">
+                <!-- 班级信息 -->
+                <div id="pg-class" class="page active">
+                    <div class="card">
+                        <div class="row">
+                            <div class="tag">班主任</div>
+                            <div>王老师</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="row">
+                            <div class="tag">组长</div>
+                            <div>张三</div>
+                        </div>
+                        <div class="row">
+                            <div class="tag">组员</div>
+                            <div>李四</div>
+                            <div>王五</div>
+                            <div>赵六</div>
+                            <div>钱七</div>
+                            <div>孙八</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="row">
+                            <div class="tag">组长</div>
+                            <div>Text</div>
+                        </div>
+                        <div class="row">
+                            <div class="tag">组员</div>
+                            <div>Text</div>
+                            <div>Text</div>
+                            <div>Text</div>
+                            <div>Text</div>
+                            <div>Text</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 班级公告 -->
+                <div id="pg-notice" class="page">
+                    <div class="card">
+                        <h3>发布公告</h3>
+                        <input id="noticeTitle" placeholder="公告标题">
+                        <textarea id="noticeContent" placeholder="公告内容" rows="4"></textarea>
+                        <button onclick="publishNotice()">发布公告</button>
+                    </div>
+                    <div class="card">
+                        <h3>公告列表</h3>
+                        <div id="noticeList"></div>
+                    </div>
+                </div>
+
+                <!-- 任务 -->
+                <div id="pg-task" class="page">
+                    <div class="card">
+                        <h3>发布任务</h3>
+                        <select id="questionBank">
+                            <option>从题库选择：题1</option>
+                            <option>从题库选择：题2</option>
+                            <option>从题库选择：题3</option>
+                        </select>
+                        <input id="taskTitle" placeholder="任务题目">
+                        <input id="taskAnswer" placeholder="任务答案">
+                        <button onclick="publishTask()">发布任务</button>
+                    </div>
+                    <div class="card">
+                        <h3>已发布任务</h3>
+                        <div id="taskList"></div>
+                    </div>
+                </div>
+
+                <!-- 作业 -->
+                <div id="pg-homework" class="page">
+                    <div class="card">
+                        <h3>作业完成进度</h3>
+                        <div class="student">李四 <button onclick="markDone(this)">未完成</button></div>
+                        <div class="student">王五 <button onclick="markDone(this)">未完成</button></div>
+                        <div class="student">赵六 <button onclick="markDone(this)">未完成</button></div>
+                        <div class="student">钱七 <button onclick="markDone(this)">未完成</button></div>
+                        <div class="student">孙八 <button onclick="markDone(this)">未完成</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TOKEN_KEY = 'relilearn_token';
+        const API_BASE = (function () {
+            var w = typeof window !== 'undefined' && window.RELILEARN_API_BASE != null ? String(window.RELILEARN_API_BASE).trim() : '';
+            if (w) return w.replace(/\/$/, '');
+            return '';
+        })();
+
+        function getToken() {
+            try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+        }
+
+        function escapeHtml(s) {
+            var d = document.createElement('div');
+            d.textContent = s == null ? '' : String(s);
+            return d.innerHTML;
+        }
+
+        function showPage(pageId) {
+            var page = document.getElementById(pageId);
+            if (!page) return;
+
+            document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+            page.classList.add('active');
+
+            document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+            if (pageId === 'pg-class' || pageId === 'pg-notice' || pageId === 'pg-homework') {
+                var t0 = document.querySelector('.tab[data-tab="class"]');
+                if (t0) t0.classList.add('active');
+            }
+            if (pageId === 'pg-task') {
+                var t1 = document.querySelector('.tab[data-tab="task"]');
+                if (t1) t1.classList.add('active');
+            }
+
+            document.querySelectorAll('.sidebar-item').forEach(function (i) { i.classList.remove('active'); });
+            var side = document.querySelector('.sidebar-item[data-side="' + pageId + '"]');
+            if (side) side.classList.add('active');
+        }
+
+        function publishNotice() {
+            var title = document.getElementById('noticeTitle').value;
+            var content = document.getElementById('noticeContent').value;
+            var list = document.getElementById('noticeList');
+            list.innerHTML += '<p><strong>' + escapeHtml(title) + '</strong>：' + escapeHtml(content) + '</p>';
+        }
+
+        function publishTask() {
+            var bank = document.getElementById('questionBank').value;
+            var title = document.getElementById('taskTitle').value;
+            var answer = document.getElementById('taskAnswer').value;
+            var list = document.getElementById('taskList');
+            list.innerHTML += '<p><strong>' + escapeHtml(bank) + ' — ' + escapeHtml(title) + '</strong>，答案：' + escapeHtml(answer) + '</p>';
+        }
+
+        function markDone(btn) {
+            btn.innerText = '已完成';
+            btn.style.background = '#22C55E';
+        }
+
+        function toggleTeacherAccountMenu(ev) {
+            if (ev) ev.stopPropagation();
+            var m = document.getElementById('teacher-account-menu');
+            var btn = document.getElementById('teacher-user-btn');
+            if (!m || !btn) return;
+            m.classList.toggle('open');
+            btn.setAttribute('aria-expanded', m.classList.contains('open') ? 'true' : 'false');
+        }
+
+        function closeTeacherAccountMenu() {
+            var m = document.getElementById('teacher-account-menu');
+            var btn = document.getElementById('teacher-user-btn');
+            if (m) m.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', function (e) {
+            var wrap = document.getElementById('teacher-user-wrap');
+            if (wrap && e.target && wrap.contains(e.target)) return;
+            closeTeacherAccountMenu();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeTeacherAccountMenu();
+        });
+
+        function goStudentHome() {
+            closeTeacherAccountMenu();
+            window.location.href = 'relilearn_c_teaching_system.html?teacherPreview=1';
+        }
+
+        function teacherLogout() {
+            closeTeacherAccountMenu();
+            try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+            window.location.href = 'relilearn_c_teaching_system.html';
+        }
+
+        async function apiFetch(path, options) {
+            options = options || {};
+            var headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+            var t = getToken();
+            if (t) headers['Authorization'] = 'Bearer ' + t;
+            var r;
+            try {
+                r = await fetch(API_BASE + path, Object.assign({}, options, { headers: headers }));
+            } catch (err) {
+                throw new Error('无法连接后端，请确认已 npm start 并用 http://localhost:3000 打开本页');
+            }
+            var data = await r.json().catch(function () { return {}; });
+            if (!r.ok) {
+                var msg = data.error || ('HTTP ' + r.status);
+                throw new Error(msg);
+            }
+            return data;
+        }
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            var nameEl = document.getElementById('teacher-header-name');
+            var av = document.getElementById('teacher-avatar');
+            if (!getToken()) {
+                window.location.replace('relilearn_c_teaching_system.html');
+                return;
+            }
+            try {
+                var data = await apiFetch('/api/me');
+                var u = data.user;
+                if (!u) throw new Error('无用户');
+                if (u.role !== 'teacher' && u.role !== 'admin') {
+                    window.location.replace('relilearn_c_teaching_system.html');
+                    return;
+                }
+                var acc = u.login_username ? ('别名:' + u.login_username) : ('学号:' + u.student_no);
+                if (nameEl) {
+                    nameEl.textContent =
+                        u.display_name + ' · ' + (u.role === 'admin' ? '管理员' : '教师') + ' · ' + acc;
+                }
+                if (av) {
+                    av.style.backgroundImage = "url('https://modao.cc/agent-py/media/generated_images/2026-03-09/f6a96a0fdda04447a2619bd529e47be3.jpg')";
+                }
+            } catch (e) {
+                if (nameEl) nameEl.textContent = '未登录或已过期';
+                try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+                setTimeout(function () {
+                    window.location.replace('relilearn_c_teaching_system.html');
+                }, 800);
+            }
+        });
+    </script>
+</body>
+</html>

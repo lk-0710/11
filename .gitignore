@@ -1,0 +1,18 @@
+# 环境与密钥（切勿提交）
+server/.env
+.env
+**/.env
+**/.env.local
+
+# 依赖（体积大，各自 npm install）
+node_modules/
+**/node_modules/
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 可选：本地导出的大文件（按实际路径添加，勿用 *.sql 以免忽略 schema.sql）
+# pg_dump 可命名为 relilearn.dump 并忽略：
+# relilearn.dump

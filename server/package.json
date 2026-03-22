@@ -1,0 +1,28 @@
+{
+  "name": "relilearn-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Relilearn backend API (PostgreSQL)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node scripts/init-db.js",
+    "db:migrate": "node scripts/apply-migration-001.js",
+    "db:schema": "node scripts/apply-schema.js",
+    "user:list": "node scripts/list-users.js",
+    "user:set-password": "node scripts/set-user-password.js",
+    "user:delete": "node scripts/delete-user.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.0"
+  }
+}
